@@ -37,3 +37,11 @@ The workflow uses GitHub Actions on a public repository, Python, FFmpeg, Pillow,
 - Do not automate public uploads until the channel owner authorizes YouTube access, an unlisted test succeeds, duplicate prevention and failure handling are implemented, and every video is reviewed for accuracy and rights.
 
 See [CONTENT_STRATEGY.md](CONTENT_STRATEGY.md) for the channel plan. The separate [YouTube agent skills project](https://github.com/Jakeschincariol/chatgpt-youtube-agent-skill) is a writing assistant, not a full automatic publisher.
+
+## YouTube upload upgrade (branch: `automation-upgrade`)
+
+A separate manual workflow, `.github/workflows/upload-shorts.yml`, has been added for **unlisted test uploads only**. It renders approved queue entries, uploads them through the YouTube Data API, and records returned video IDs in `state/uploaded.json` so later runs can skip recorded items.
+
+Before running it, configure the three repository Actions secrets described in [YOUTUBE_SETUP.md](YOUTUBE_SETUP.md): `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, and `YOUTUBE_REFRESH_TOKEN`.
+
+This is not yet a complete 4–6-per-day automation system: fresh topic research and script generation are not implemented, and no public scheduled uploads are enabled. Test the unlisted workflow and inspect the videos before considering any further automation.
